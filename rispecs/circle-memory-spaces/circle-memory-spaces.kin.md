@@ -9,3 +9,7 @@
 | Relies on us | [Miadi circles and Author's Desk, #1401](https://github.com/jgwill/Miadi/issues/1401) | Carry the scope and the authority of each person or agent through the service boundary. |
 | Walks beside | [Miadi #690](https://github.com/jgwill/Miadi/issues/690) and [Wheel #189](https://github.com/jgwill/medicine-wheel/issues/189) | Build on existing memory reach and the person circle anchor. |
 | Holds a decision | Circle stewards and participants, Miadi and Wheel maintainers, Honcho deployment steward | Stewards decide permitted reuse and retention; maintainers own the application and provider contract; the deployment steward owns credentials, exposure, pilot and cutover. |
+
+## Harmony
+
+2026-12-23 · The RISE follow-up started from `ead01c27` and Wheel `884327d`. The [placement review](./03-provider-placement-review.spec.md) now records which evidence the three maintainers need, and the drawing assigns the final ruling to its stewards.

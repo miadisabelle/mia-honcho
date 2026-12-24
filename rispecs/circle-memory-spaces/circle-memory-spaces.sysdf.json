@@ -2,7 +2,7 @@
   "settings": {
     "namespace": "mia.honcho.circleMemory",
     "name": "CircleMemorySpaces",
-    "description": "Space identity, activation and confined recall for circle-memory-spaces.spec.md.",
+    "description": "Space identity, activation, confined recall and placement review for circle-memory-spaces.spec.md.",
     "reconcile": "propose"
   },
   "members": [
@@ -14,6 +14,10 @@
     },
     {
       "path": "ask-within-a-space.sqdf.json"
+    },
+    {
+      "path": "provider-placement.dmdf.json",
+      "notes": "Compares verified pilot evidence and leaves placement to the stewards."
     }
   ],
   "actors": [

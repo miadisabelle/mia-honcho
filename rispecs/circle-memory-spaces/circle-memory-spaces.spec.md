@@ -1,6 +1,11 @@
 # 03 · Circle memory spaces
 
-Proposed for review in [mia-honcho #4](https://github.com/miadisabelle/mia-honcho/issues/4) and [Miadi #1401](https://github.com/jgwill/Miadi/issues/1401). [System](./circle-memory-spaces.sysdf.json) · [Placement](./memory-placement.erdf.json) · [Lifecycle](./space-lifecycle.smdf.json) · [Recall sequence](./ask-within-a-space.sqdf.json). The provider contract is intended for [`@medicine-wheel/honcho`](https://github.com/jgwill/medicine-wheel/tree/884327d/src/honcho) and [`@medicine-wheel/memory`](https://github.com/jgwill/medicine-wheel/tree/884327d/src/memory).
+Proposed for review in [mia-honcho #4](https://github.com/miadisabelle/mia-honcho/issues/4) and [Miadi #1401](https://github.com/jgwill/Miadi/issues/1401). [System](./circle-memory-spaces.sysdf.json) · [Placement](./memory-placement.erdf.json) · [Lifecycle](./space-lifecycle.smdf.json) · [Recall sequence](./ask-within-a-space.sqdf.json) · [Placement decision](./provider-placement.dmdf.json). The provider contract is intended for [`@medicine-wheel/honcho`](https://github.com/jgwill/medicine-wheel/tree/884327d/src/honcho) and [`@medicine-wheel/memory`](https://github.com/jgwill/medicine-wheel/tree/884327d/src/memory).
+
+Capability addresses in the Wheel registry
+
+- `miadi-capability://jgwill/medicine-wheel/package/@medicine-wheel/honcho`
+- `miadi-capability://jgwill/medicine-wheel/package/@medicine-wheel/memory`
 
 ## Desired outcome
 
@@ -39,6 +44,8 @@ Apply the same reach to ask, search, context, representation, conclusions, write
 **Proposed reference placement.** Use an authenticated Honcho workspace per person or episode space, resolved by the Wheel. Use an isolated test realm for staging. The deployment steward confirms provisioning, least-privilege service credentials, network reachability, REST and MCP policy, key rotation, backups and recovery on the installed version before admitting private data. Only the trusted provider layer holds provider credentials. Authenticate and confine alternate routes, including legacy and maintenance surfaces. A workspace name supplies data placement; enforcement depends on authenticated access and route policy.
 
 **Alternative to evaluate.** Native Honcho named scopes can provide their own derived view and attach sessions asynchronously. This is an option if the installed version, authenticated service boundary, access to unscoped operations, derivation and revocation all meet the same acceptance cases. The checked-in key API and current upstream documentation differ in their advertised claim kinds. Verify the key claims on the exact release before selecting this option. Record the resource cost for both placements, including workspace provisioning, derivation lag, search and reasoning quality, and bounded fan-out for “mine”. The provider choice remains with the deployment and Wheel maintainers after a synthetic pilot. [Honcho scopes on the branch](../../docs/v3/documentation/features/advanced/scopes.mdx) · [Current key API](https://honcho.dev/docs/v3/api-reference/endpoint/keys/create-key)
+
+The [placement review](./03-provider-placement-review.spec.md) specifies the evidence both candidates must provide, the review route and the stewards' ruling.
 
 Projection and provider reads must share the placement registry. A successful projection records the canonical source reference and revision, destination, session and idempotency identity. Before delivery or replay, check that the routing version and current consent still admit the record. A stale receipt results in review or re-resolution with current policy. Retries remain safe across interruptions and do not write a second copy. Return lag or availability distinctly from a lack of relevant evidence. The Wheel stays authoritative for writes and searchable source records.
 
