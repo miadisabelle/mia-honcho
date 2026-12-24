@@ -1,0 +1,152 @@
+{
+  "settings": {
+    "namespace": "mia.honcho.circleMemory",
+    "name": "AskWithinASpace",
+    "description": "A ready person or episode space can answer from approved evidence. Suspension and revocation keep affected evidence out of recall."
+  },
+  "participants": [
+    {
+      "name": "Steward",
+      "actor": "Steward"
+    },
+    {
+      "name": "Asker",
+      "actor": "Asker"
+    },
+    {
+      "name": "Miadi",
+      "actor": "Miadi"
+    },
+    {
+      "name": "Wheel",
+      "actor": "Wheel",
+      "holds": [
+        "CeremonyBinding",
+        "ProjectionReceipt",
+        "AuthorizedReach"
+      ]
+    },
+    {
+      "name": "Honcho",
+      "actor": "Honcho"
+    },
+    {
+      "name": "Space",
+      "object": "space"
+    }
+  ],
+  "messages": [
+    {
+      "from": "Steward",
+      "to": "Space",
+      "label": "Confirm canonical owner and placement",
+      "event": "bind",
+      "state": "Preparing",
+      "carries": "MemorySpace"
+    },
+    {
+      "from": "Steward",
+      "to": "Space",
+      "label": "Approve synthetic proofs and derivation readiness",
+      "event": "approve",
+      "state": "Ready"
+    },
+    {
+      "from": "Asker",
+      "to": "Miadi",
+      "label": "Ask in the current personal or episode place"
+    },
+    {
+      "from": "Miadi",
+      "to": "Wheel",
+      "label": "Submit current authority and narrowed ceremony reach",
+      "carries": "AuthorizedReach"
+    },
+    {
+      "from": "Wheel",
+      "to": "Honcho",
+      "label": "Recall within the resolved destination and authorized sessions",
+      "carries": "AuthorizedReach"
+    },
+    {
+      "from": "Honcho",
+      "to": "Wheel",
+      "label": "Return confined evidence or a scoped status",
+      "reply": true
+    },
+    {
+      "from": "Wheel",
+      "to": "Miadi",
+      "label": "Return the permitted answer, evidence and status",
+      "reply": true
+    },
+    {
+      "from": "Miadi",
+      "to": "Asker",
+      "label": "Show the scope and sources the caller may revisit",
+      "reply": true
+    }
+  ],
+  "fragments": [
+    {
+      "kind": "alt",
+      "after": 1,
+      "label": "Isolation or readiness cannot be verified",
+      "messages": [
+        {
+          "from": "Steward",
+          "to": "Space",
+          "label": "Pause provider admission",
+          "event": "pause",
+          "state": "Suspended"
+        },
+        {
+          "from": "Steward",
+          "to": "Space",
+          "label": "Reconcile access and evidence before retesting",
+          "event": "reconcile",
+          "state": "Preparing"
+        }
+      ]
+    },
+    {
+      "kind": "alt",
+      "after": 4,
+      "label": "The memory space loses a verified boundary",
+      "messages": [
+        {
+          "from": "Wheel",
+          "to": "Space",
+          "label": "Suspend affected provider recall and revoke cached reach",
+          "event": "pause",
+          "state": "Suspended"
+        },
+        {
+          "from": "Wheel",
+          "to": "Miadi",
+          "label": "Return authorized Wheel evidence or a scoped unavailable state",
+          "reply": true
+        },
+        {
+          "from": "Miadi",
+          "to": "Asker",
+          "label": "Show the limited result for this place",
+          "reply": true
+        }
+      ]
+    },
+    {
+      "kind": "alt",
+      "after": 3,
+      "label": "The caller's authority was withdrawn",
+      "messages": [
+        {
+          "from": "Miadi",
+          "to": "Asker",
+          "label": "Refuse the affected recall and prior turns",
+          "reply": true
+        }
+      ]
+    }
+  ]
+}
