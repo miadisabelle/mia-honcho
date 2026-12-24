@@ -1,0 +1,90 @@
+{
+  "settings": {
+    "namespace": "mia.honcho.circleMemory",
+    "name": "ProviderPlacementReview",
+    "version": "0.1.0",
+    "description": "Classify evidence for review of a provider placement. The outcome is a recommendation for the stewards."
+  },
+  "inputs": [
+    {
+      "name": "service_boundary",
+      "type": "string",
+      "description": "Shared access-control proof for the exact service and routes under review: passed, failed, or unverified."
+    },
+    {
+      "name": "workspace_pilot",
+      "type": "string",
+      "description": "Workspace-per-space pilot result against the acceptance cases: passed, failed, or unverified."
+    },
+    {
+      "name": "named_scope_pilot",
+      "type": "string",
+      "description": "Named-scope pilot result against the same acceptance cases: passed, failed, or unverified."
+    },
+    {
+      "name": "shared_workspace_policy",
+      "type": "string",
+      "description": "Recorded steward position on a shared provider workspace: allowed, forbidden, or undecided."
+    }
+  ],
+  "knowledge": [
+    {
+      "name": "PilotCriteria",
+      "kind": "source",
+      "ref": "rise://miadisabelle/mia-honcho/rispecs/circle-memory-spaces/03-provider-placement-review.spec.md",
+      "description": "Evidence needed to establish each gate."
+    },
+    {
+      "name": "PlacementStewards",
+      "kind": "authority",
+      "description": "The Honcho deployment and Medicine Wheel maintainers record a placement ruling after the applicable circle stewards have recorded their custody constraints."
+    }
+  ],
+  "decisions": [
+    {
+      "name": "review_route",
+      "requires": ["service_boundary", "workspace_pilot", "named_scope_pilot", "shared_workspace_policy"],
+      "knowledge": ["PilotCriteria"],
+      "outcomes": ["hold", "review_workspace", "review_named_scope", "compare_candidates"],
+      "logic": {
+        "kind": "table",
+        "hit": "first",
+        "rules": [
+          {
+            "when": "The shared service boundary has failed or is unverified.",
+            "if": "service_boundary != \"passed\"",
+            "then": "hold"
+          },
+          {
+            "when": "Both candidates passed and stewards permit a shared workspace.",
+            "if": "workspace_pilot == \"passed\" and named_scope_pilot == \"passed\" and shared_workspace_policy == \"allowed\"",
+            "then": "compare_candidates"
+          },
+          {
+            "when": "The workspace candidate passed.",
+            "if": "workspace_pilot == \"passed\"",
+            "then": "review_workspace"
+          },
+          {
+            "when": "The named-scope candidate passed and stewards permit a shared workspace.",
+            "if": "named_scope_pilot == \"passed\" and shared_workspace_policy == \"allowed\"",
+            "then": "review_named_scope"
+          },
+          {
+            "when": "The available evidence and custody policy support no candidate for review.",
+            "if": "otherwise",
+            "then": "hold"
+          }
+        ],
+        "failure": {"then": "hold"}
+      }
+    },
+    {
+      "name": "placement_ruling",
+      "requires": ["review_route"],
+      "authority": ["PlacementStewards"],
+      "outcomes": ["select_workspace", "select_named_scope", "defer"],
+      "logic": {"kind": "person", "who": "Honcho deployment and Medicine Wheel maintainers, with applicable circle stewards"}
+    }
+  ]
+}

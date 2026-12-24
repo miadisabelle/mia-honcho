@@ -1,0 +1,45 @@
+{
+  "settings": {
+    "namespace": "mia.honcho.circleMemory",
+    "name": "CircleMemorySpaces",
+    "description": "Space identity, activation, confined recall and placement review for circle-memory-spaces.spec.md.",
+    "reconcile": "propose"
+  },
+  "members": [
+    {
+      "path": "memory-placement.erdf.json"
+    },
+    {
+      "path": "space-lifecycle.smdf.json"
+    },
+    {
+      "path": "ask-within-a-space.sqdf.json"
+    },
+    {
+      "path": "provider-placement.dmdf.json",
+      "notes": "Compares verified pilot evidence and leaves placement to the stewards."
+    }
+  ],
+  "actors": [
+    {
+      "name": "Steward",
+      "kind": "person"
+    },
+    {
+      "name": "Asker",
+      "kind": "person"
+    },
+    {
+      "name": "Miadi",
+      "kind": "service"
+    },
+    {
+      "name": "Wheel",
+      "kind": "service"
+    },
+    {
+      "name": "Honcho",
+      "kind": "service"
+    }
+  ]
+}

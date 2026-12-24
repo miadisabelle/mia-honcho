@@ -1,0 +1,150 @@
+{
+  "settings": {
+    "namespace": "mia.honcho.circleMemory",
+    "name": "MemoryPlacement",
+    "description": "Canonical identity, source provenance and current read reach in spec sections 1 and 2."
+  },
+  "entities": [
+    {
+      "name": "MemorySpace",
+      "description": "The person or episode's logical memory boundary.",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Persistent space identity",
+          "key": "pk"
+        },
+        {
+          "name": "realm",
+          "type": "string",
+          "description": "Authoritative Factory deployment or tenant"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "description": "Person or episode"
+        },
+        {
+          "name": "owner_ref",
+          "type": "string",
+          "description": "Wheel person ID or stable, resolved Chronicle binding"
+        },
+        {
+          "name": "route_version",
+          "type": "string",
+          "description": "Version of the Wheel's placement and provider binding"
+        }
+      ]
+    },
+    {
+      "name": "CeremonyBinding",
+      "description": "One ceremony and its destination inside the owning space.",
+      "attributes": [
+        {
+          "name": "ceremony_id",
+          "type": "string",
+          "description": "Canonical Wheel ceremony reference",
+          "key": "pk"
+        },
+        {
+          "name": "space_id",
+          "type": "string",
+          "description": "Owning memory space",
+          "references": "MemorySpace.id"
+        },
+        {
+          "name": "circle_id",
+          "type": "string",
+          "description": "Canonical talking circle reference"
+        },
+        {
+          "name": "session_id",
+          "type": "string",
+          "description": "Provider session ID within the owning space"
+        }
+      ]
+    },
+    {
+      "name": "ProjectionReceipt",
+      "description": "Where a given canonical record and revision landed.",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Idempotency identity of the source revision and destination",
+          "key": "pk"
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Wheel record ID and revision"
+        },
+        {
+          "name": "space_id",
+          "type": "string",
+          "description": "Owning memory space, also used for approved episode records",
+          "references": "MemorySpace.id"
+        },
+        {
+          "name": "session_id",
+          "type": "string",
+          "description": "Provider session receiving the message"
+        },
+        {
+          "name": "route_version",
+          "type": "string",
+          "description": "Routing version checked on delivery and retry"
+        }
+      ]
+    },
+    {
+      "name": "AuthorizedReach",
+      "description": "Intersection of place, present permissions and confirmed record placement for one request and space.",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Request and space receipt identity",
+          "key": "pk"
+        },
+        {
+          "name": "space_id",
+          "type": "string",
+          "description": "Resolved memory space",
+          "references": "MemorySpace.id"
+        },
+        {
+          "name": "caller_ref",
+          "type": "string",
+          "description": "Authenticated person or agent"
+        },
+        {
+          "name": "session_ids",
+          "type": "string[]",
+          "description": "Explicit authorized session allowlist"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "MemorySpace",
+      "to": "CeremonyBinding",
+      "cardinality": "1:N",
+      "label": "owns"
+    },
+    {
+      "from": "MemorySpace",
+      "to": "ProjectionReceipt",
+      "cardinality": "1:N",
+      "label": "receives"
+    },
+    {
+      "from": "MemorySpace",
+      "to": "AuthorizedReach",
+      "cardinality": "1:N",
+      "label": "constrains"
+    }
+  ]
+}

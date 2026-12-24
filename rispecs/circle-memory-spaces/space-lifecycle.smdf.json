@@ -1,0 +1,92 @@
+{
+  "stateMachine": {
+    "settings": {
+      "namespace": "mia.honcho.circleMemory",
+      "name": "SpaceLifecycle",
+      "description": "Activation and suspension of a memory space or affected reach, from spec section 4.",
+      "asynchronous": false,
+      "objects": [
+        {
+          "instance": "space",
+          "class": "MemorySpace"
+        }
+      ]
+    },
+    "events": [
+      {
+        "name": "Placement",
+        "events": [
+          {
+            "id": "bind",
+            "description": "Resolve authoritative owner and circle bindings."
+          },
+          {
+            "id": "approve",
+            "description": "Verify provider confinement, readiness and consent."
+          },
+          {
+            "id": "pause",
+            "description": "Suspend affected provider reach when safety or availability changes."
+          },
+          {
+            "id": "reconcile",
+            "description": "Reconcile access and records before testing again."
+          }
+        ]
+      }
+    ],
+    "state": {
+      "name": "Root",
+      "states": [
+        {
+          "name": "Unbound",
+          "kind": "normal",
+          "description": "No authoritative placement has been accepted.",
+          "transitions": [
+            {
+              "event": "bind",
+              "nextState": "Preparing"
+            }
+          ]
+        },
+        {
+          "name": "Preparing",
+          "kind": "normal",
+          "description": "Provision the destination and verify policy, source placement and derived data.",
+          "transitions": [
+            {
+              "event": "approve",
+              "nextState": "Ready"
+            },
+            {
+              "event": "pause",
+              "nextState": "Suspended"
+            }
+          ]
+        },
+        {
+          "name": "Ready",
+          "kind": "normal",
+          "description": "Recall is eligible inside the authorized reach. Ambiguous and withdrawn evidence stays excluded.",
+          "transitions": [
+            {
+              "event": "pause",
+              "nextState": "Suspended"
+            }
+          ]
+        },
+        {
+          "name": "Suspended",
+          "kind": "normal",
+          "description": "Provider recall for affected reach stops. Contained Wheel records can answer when permitted.",
+          "transitions": [
+            {
+              "event": "reconcile",
+              "nextState": "Preparing"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
